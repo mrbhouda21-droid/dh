@@ -3,103 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exemple Complet des Valeurs en HTML</title>
+    <title>Design Floral & Art Botanique</title>
     <style>
+        /* Réinitialisation et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background-color: #f4f4f9;
+            background-color: #fcf9f5;
             color: #333;
+            line-height: 1.6;
         }
-        form {
-            background: #ffffff;
+
+        /* En-tête (Hero Section) */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
             padding: 20px;
-            border-radius: 8px;
-            max-width: 500px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
-        .form-group {
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            font-style: italic;
+        }
+
+        /* Section Principale */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            color: #4a5d4e;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .intro h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: #a3b899;
+            margin: 10px auto 0;
+        }
+
+        /* Grille de Design Floral */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: #4a5d4e;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .card-content p {
+            color: #666;
+            font-size: 0.95rem;
             margin-bottom: 15px;
         }
-        label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 5px;
+
+        .tag {
+            display: inline-block;
+            background: #f0f4f1;
+            color: #5a7361;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
         }
-        input[type="text"], select {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        .radio-group {
-            margin: 5px 0;
-        }
-        input[type="submit"] {
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        input[type="submit"]:hover {
-            background-color: #0056b3;
-        }
-        hr {
-            margin: 30px 0;
-            border: 0;
-            border-top: 1px solid #ccc;
+
+        /* Pied de page */
+        footer {
+            background-color: #4a5d4e;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
 
-    <h1>Démonstration des valeurs en HTML</h1>
-    <p>Ce formulaire montre comment utiliser l'attribut <code>value</code> et les valeurs d'attributs généraux.</p>
+    <header>
+        <h1>L'Art du Design Floral</h1>
+        <p>Créations végétales et compositions élégantes pour sublimer vos espaces.</p>
+    </header>
 
-    <form action="#" method="POST">
-        
-        <div class="form-group">
-            <label for="prenom">Prénom (avec valeur par défaut) :</label>
-            <input type="text" id="prenom" name="prenom" value="Jean">
-        </div>
+    <main>
+        <section class="intro">
+            <h2>Nos Inspirations Botaniques</h2>
+            <p>Découvrez notre sélection de designs floraux, alliant texture, couleur et harmonie naturelle.</p>
+        </section>
 
-        <div class="form-group">
-            <label>Genre :</label>
-            <div class="radio-group">
-                <input type="radio" id="homme" name="genre" value="H" checked>
-                <label for="homme" style="display:inline; font-weight:normal;">Homme</label>
+        <section class="gallery">
+            
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80" alt="Bouquet Pastel">
+                </div>
+                <div class="card-content">
+                    <span class="tag">Romantique</span>
+                    <h3>Harmonie de Printemps</h3>
+                    <p>Un assemblage délicat de pivoines, de roses anciennes et d'eucalyptus pour une ambiance douce et lumineuse.</p>
+                </div>
             </div>
-            <div class="radio-group">
-                <input type="radio" id="femme" name="genre" value="F">
-                <label for="femme" style="display:inline; font-weight:normal;">Femme</label>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80" alt="Design Minimaliste">
+                </div>
+                <div class="card-content">
+                    <span class="tag">Minimaliste</span>
+                    <h3>Élégance Épurée</h3>
+                    <p>Mise en valeur de lignes graphiques et de fleurs uniques pour un design contemporain et sophistiqué.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            <label for="pays">Choisir un pays :</label>
-            <select id="pays" name="pays">
-                <option value="fr">France</option>
-                <option value="ca">Canada</option>
-                <option value="be">Belgique</option>
-            </select>
-        </div>
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=600&q=80" alt="Fleurs Sauvages">
+                </div>
+                <div class="card-content">
+                    <span class="tag">Champêtre</span>
+                    <h3>Éclat Sauvage</h3>
+                    <p>Un bouquet asymétrique composé de fleurs de saison et de graminées, célébrant la beauté brute de la nature.</p>
+                </div>
+            </div>
 
-        <div class="form-group">
-            <input type="submit" value="Envoyer le formulaire">
-        </div>
+        </section>
+    </main>
 
-    </form>
-    <hr>
-
-    <h2>Autres types de valeurs d'attributs</h2>
-    <p>
-        Voici un lien externe. La valeur de l'attribut <code>href</code> détermine la destination : 
-        <a href="https://www.wikipedia.org" target="_blank" title="Aller sur Wikipedia">Visiter Wikipedia</a>.
-    </p>
+    <footer>
+        <p>&copy; 2026 Atelier Floral - Tous droits réservés.</p>
+    </footer>
 
 </body>
 </html>
